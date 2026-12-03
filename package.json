@@ -1,0 +1,10 @@
+{
+  "name": "akademia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Akademia Terminale learning and document-sales foundation",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
