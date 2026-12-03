@@ -8,10 +8,14 @@ Application web responsive, pensée d'abord pour les téléphones, destinée aux
 
 ### Élève
 - Inscription avec prénom, nom, e-mail, téléphone et photo de profil.
-- Acceptation explicite d'un abonnement de 15 000 Ar par mois.
+- Paiement initial obligatoire de 15 000 Ar via MVola au moment de l'inscription.
+- Saisie obligatoire de la référence MVola et dépôt du reçu ou de la capture de paiement (image ou PDF, 5 Mo maximum).
+- Vérification administrative du dossier et du paiement avant toute activation.
+- Aucun ticket et aucun accès aux cours tant que le paiement initial n'est pas validé.
+- À la validation, démarrage de la période de 30 jours et délivrance d'un ticket personnel de 4 chiffres.
 - Rappel de renouvellement prévu trois jours avant l'échéance.
-- Suspension de l'accès lorsqu'un renouvellement n'est pas effectué à temps.
-- Après validation administrative, réception d'un ticket personnel de 4 chiffres.
+- Pour chaque renouvellement, envoi de la référence MVola et du justificatif ; la période est prolongée de 30 jours après validation administrative.
+- Suspension de l'accès pédagogique à l'échéance si le renouvellement n'est pas validé.
 
 ### Enseignant
 - Inscription avec nom complet, e-mail, téléphone, niveau d'études, discipline souhaitée et justificatif du diplôme.
@@ -31,8 +35,10 @@ Application web responsive, pensée d'abord pour les téléphones, destinée aux
 - Liste des demandes reçues et statut de chaque demande.
 - Consultation des éléments de dossier et justificatifs.
 - Approbation ou refus d'une demande.
-- Génération du ticket correspondant au profil après approbation.
+- Pour un élève, approbation autorisée uniquement après contrôle de la référence et du reçu du paiement initial.
+- Génération du ticket correspondant au profil après approbation et, pour un élève, après validation du paiement.
 - Envoi automatique par e-mail du ticket et traçabilité de la notification.
+- Validation manuelle des paiements de renouvellement avant toute prolongation de 30 jours.
 - Gestion des abonnements, des échéances, des rappels et des suspensions.
 
 ## Espace de travail
@@ -48,7 +54,9 @@ Application web responsive, pensée d'abord pour les téléphones, destinée aux
 - Dossiers et justificatifs stockés dans un espace privé, jamais dans un stockage public.
 - E-mails transactionnels pour l'envoi des tickets et les rappels d'abonnement.
 - Journal d'audit pour les approbations, refus, renouvellements et suspensions.
-- Paiement en ligne ajouté seulement après validation de l'intégration du prestataire choisi.
+- Première phase : contrôle manuel des reçus MVola par un administrateur habilité ; aucune confirmation automatique sur la seule base d'une référence saisie.
+- La maquette stocke uniquement le nom du fichier et la référence ; le vrai téléversement doit passer par un stockage privé sécurisé.
+- L'intégration d'une API MVola ou d'un paiement automatisé ne sera ajoutée qu'après validation de l'offre et des identifiants officiels du prestataire.
 
 ## Sécurité obligatoire avant mise en production
 
