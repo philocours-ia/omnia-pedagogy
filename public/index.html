@@ -1,126 +1,138 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#14251f">
-    <meta
-      name="description"
-      content="Akademia accompagne les élèves de Terminale avec des cours par matière et des documents de révision."
-    >
-    <link rel="stylesheet" href="/styles.css">
-    <title>Akademia — Terminale, ensemble</title>
-    <!--
-      THESIS: A single Terminale route connects verified disciplines, sample lessons, and document orders without series-based student groups.
-      OWN-WORLD: Mineral-white paper, deep forest ink, acid-lime wayfinding, and vermilion purchase marks form an annotated school register.
-      STORY: Learners start in one Terminale class, choose a discipline, open a clearly labeled sample lesson, then browse test-only documents.
-      FIRST VIEWPORT: A compact top rail leads into a broad Terminale headline; a lime register panel on the right makes the one-class rule visible.
-      FORM: Candidate 7, a course register; surface seed 3a7361aa and visual direction 3, seed b5182924. Mobile stacks the register below the class introduction.
-    -->
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Akademia, accueil">
-        <span class="brand-mark" aria-hidden="true">A/</span>
-        <span>akademia</span>
-      </a>
-      <nav class="site-nav" aria-label="Navigation principale">
-        <a href="#cours">Les cours</a>
-        <a href="#documents">Documents</a>
-      </nav>
-      <a class="header-action" href="#cours">Ouvrir Terminale <span aria-hidden="true">↗</span></a>
-    </header>
-
-    <main>
-      <section class="class-intro" aria-labelledby="page-title">
-        <div class="intro-copy">
-          <p class="intro-location">MADAGASCAR · LYCÉE</p>
-          <h1 id="page-title">Terminale,<br><span>ensemble.</span></h1>
-          <p class="intro-description">
-            Un seul espace pour avancer matière par matière, sans séparer les élèves selon leur série.
-          </p>
-          <a class="primary-link" href="#cours">Explorer les matières <span aria-hidden="true">↓</span></a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="OMNIA Pédagogie — espace d’apprentissage pour les élèves et les enseignants de Terminale T12 à Madagascar.">
+  <title>OMNIA Pédagogie — Apprendre autrement</title>
+  <link rel="stylesheet" href="/omnia.css">
+  <script src="/omnia.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="OMNIA Pédagogie, accueil"><span class="brand-symbol">O<span>+</span></span><span class="brand-word">OMNIA <small>PÉDAGOGIE</small></span></a>
+    <nav class="topnav" aria-label="Navigation principale"><a href="#vision">La plateforme</a><a href="#espace">Accès membres</a><a href="/akademia.html">Matières T12</a></nav>
+    <button class="topbar-action" type="button" data-open-register>Créer un compte <span aria-hidden="true">↗</span></button>
+  </header>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MADAGASCAR · TERMINALE T12</p>
+        <h1>L’apprentissage<br>entre dans une<br><span>nouvelle dimension.</span></h1>
+        <p class="hero-text">Un espace numérique commun pour apprendre, enseigner et progresser. Des ressources structurées, des parcours clairs et une communauté éducative connectée.</p>
+        <div class="hero-actions"><button class="button button-primary" type="button" data-open-register>Rejoindre OMNIA <span aria-hidden="true">↗</span></button><button class="button button-ghost" type="button" data-open-login>J’ai déjà un ticket</button></div>
+        <div class="hero-footnote"><span class="pulse"></span> Un seul accès personnel. Un parcours à votre rythme.</div>
+      </div>
+      <aside class="hero-visual" aria-label="Présentation de la plateforme">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="visual-core"><span class="core-mark">O<span>+</span></span><span class="core-label">LE SAVOIR<br>EN MOUVEMENT</span></div>
+        <div class="visual-chip chip-top"><span class="chip-icon">01</span><span>Élèves</span><strong>Apprendre</strong></div>
+        <div class="visual-chip chip-right"><span class="chip-icon">02</span><span>Enseignants</span><strong>Transmettre</strong></div>
+        <div class="visual-chip chip-bottom"><span class="chip-icon">T12</span><span>Terminale</span><strong>Une classe connectée</strong></div>
+        <div class="visual-caption">OMNIA / PÉDAGOGIE <span>01 — 2026</span></div>
+      </aside>
+    </section>
+    <section class="numbers" id="vision" aria-label="Repères de la plateforme">
+      <div><strong>01</strong><span>Une classe Terminale T12</span></div><div><strong>12</strong><span>Matières de référence</span></div><div><strong>02</strong><span>Profils : élève et enseignant</span></div><div><strong>24/7</strong><span>Un espace accessible en ligne</span></div>
+    </section>
+    <section class="access-section" id="espace">
+      <div class="access-intro">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> VOTRE ESPACE OMNIA</p>
+        <h2>Un ticket.<br><span>Votre espace.</span></h2>
+        <p>Les comptes sont examinés par l’administration. Après validation, votre ticket personnel est envoyé à l’adresse e-mail indiquée lors de l’inscription.</p>
+        <div class="access-note"><span class="note-icon">✳</span><span><strong>Accès par ticket uniquement</strong><br>Ni adresse e-mail ni numéro de téléphone ne sont demandés sur l’écran de connexion.</span></div>
+      </div>
+      <div class="access-card">
+        <div class="card-topline"><span>OMNIA / IDENTIFICATION</span><span class="secure-mark">● PROTOTYPE</span></div>
+        <div class="access-tabs" role="tablist" aria-label="Choisir une action">
+          <button class="access-tab is-active" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Se connecter</button>
+          <button class="access-tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="register-panel">S’inscrire</button>
         </div>
-        <aside class="class-register" aria-label="Organisation de la classe">
-          <div class="register-topline"><span>AKADEMIA / CLASSE</span><span>01</span></div>
-          <p class="register-title">Terminale</p>
-          <div class="register-rule"></div>
-          <p class="register-note">Une classe commune.<br>Des parcours par matière.</p>
-          <div class="register-footer"><span>Année scolaire</span><span>À configurer</span></div>
-        </aside>
-      </section>
-
-      <section class="course-section" id="cours" aria-labelledby="subjects-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">LE PARCOURS</p>
-            <h2 id="subjects-title">Choisir une matière</h2>
+        <section class="tab-panel" id="login-panel" role="tabpanel" aria-labelledby="tab-login">
+          <p class="form-kicker">ESPACE PERSONNEL</p><h3>Ravi de vous retrouver.</h3>
+          <p class="form-description">Saisissez le ticket qui vous a été transmis après validation de votre inscription.</p>
+          <form id="login-form" novalidate>
+            <label for="ticket-code">Votre ticket personnel</label>
+            <input id="ticket-code" name="ticket" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="4" maxlength="6" pattern="[0-9]{4,6}" placeholder="Ex. 4821" required>
+            <p class="input-hint">Ticket élève : 4 chiffres · Ticket enseignant : 6 chiffres</p>
+            <button class="button button-primary button-wide" type="submit">Accéder à mon espace <span aria-hidden="true">↗</span></button>
+            <p class="form-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <div class="form-bottom">Vous n’avez pas encore de ticket ? <button type="button" class="inline-action" data-open-register>Créer un compte</button></div>
+        </section>
+        <section class="tab-panel" id="register-panel" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <p class="form-kicker">NOUVELLE INSCRIPTION</p><h3>Commençons ensemble.</h3>
+          <p class="form-description">Choisissez votre profil pour afficher le formulaire correspondant.</p>
+          <div class="role-switch" role="group" aria-label="Type de compte">
+            <button type="button" class="role-option is-selected" data-role="student" aria-pressed="true"><span class="role-icon">↗</span><span><strong>Élève</strong><small>Accéder aux cours</small></span></button>
+            <button type="button" class="role-option" data-role="teacher" aria-pressed="false"><span class="role-icon">✳</span><span><strong>Enseignant</strong><small>Partager son expertise</small></span></button>
           </div>
-          <p class="section-aside">Douze matières et leurs horaires de référence, réunis dans une seule classe Terminale.</p>
-        </div>
-        <p id="curriculum-note" class="source-note" hidden></p>
-        <div id="subjects-list" class="subjects-list" aria-live="polite">
-          <p class="loading-message">Chargement des matières…</p>
-        </div>
-        <div id="course-panel" class="course-panel" aria-live="polite" hidden></div>
-      </section>
-
-      <section class="documents-section" id="documents" aria-labelledby="documents-title">
-        <div class="documents-heading">
-          <div>
-            <p class="section-kicker">LA BIBLIOTHÈQUE</p>
-            <h2 id="documents-title">Documents de révision</h2>
-          </div>
-          <p class="section-aside">Le catalogue réel sera ajouté après validation des contenus et des droits.</p>
-        </div>
-        <div id="documents-list" class="documents-list" aria-live="polite">
-          <p class="loading-message">Chargement du catalogue…</p>
-        </div>
-        <form id="purchase-form" class="purchase-form" hidden>
-          <div class="purchase-heading">
-            <div>
-              <p class="section-kicker">COMMANDE DE DÉMONSTRATION</p>
-              <h3 id="purchase-title">Acheter un document</h3>
+          <form id="student-form" class="registration-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="student-first">Prénom</label><input id="student-first" name="firstName" autocomplete="given-name" required></div>
+              <div class="field"><label for="student-last">Nom</label><input id="student-last" name="lastName" autocomplete="family-name" required></div>
+              <div class="field"><label for="student-email">Adresse e-mail</label><input id="student-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="student-phone">Téléphone</label><input id="student-phone" name="phone" type="tel" autocomplete="tel" placeholder="034 00 000 00" required></div>
+              <div class="field field-full"><label for="student-photo">Photo de profil</label><input id="student-photo" name="photo" type="file" accept="image/*" required><small class="field-help">Image JPG, PNG ou WebP · 5 Mo maximum.</small></div>
             </div>
-            <button type="button" class="text-button" id="cancel-purchase">Annuler</button>
-          </div>
-          <p id="purchase-price" class="purchase-price"></p>
-          <label for="phone">Numéro MVola</label>
-          <div class="purchase-input-row">
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="034 12 345 67" required>
-            <button class="buy-button" type="submit">Créer la commande <span aria-hidden="true">↗</span></button>
-          </div>
-          <p class="test-notice">Mode test uniquement : aucune somme ne sera débitée.</p>
-          <p id="purchase-message" class="purchase-message" role="status" aria-live="polite"></p>
-          <div id="mock-actions" class="mock-actions" hidden>
-            <span>Simuler une réponse</span>
-            <button type="button" data-result="paid">Paiement confirmé</button>
-            <button type="button" data-result="failed">Paiement échoué</button>
-          </div>
-        </form>
-      </section>
-
-      <section class="curriculum-section" aria-labelledby="curriculum-title">
-        <p class="section-kicker">BASE PÉDAGOGIQUE</p>
-        <h2 id="curriculum-title">Les contenus se construisent avec des références vérifiées.</h2>
-        <p>
-          Les horaires et durées de leçons sont relevés dans le Programme d’études PE T12. Les allocations L, S et OSE sont moyennées pour cette classe unique; leurs libellés ne désignent pas des groupes d’élèves. Le document officiel annonce 39 h par série, mais les allocations détaillées OSE totalisent 40 h : l’écart est conservé et signalé, sans correction inventée. Aucun PDF officiel n’est vendu ni reproduit.
-        </p>
-        <a href="https://plateforme.education.mg/bibliotheque-numerique/" target="_blank" rel="noreferrer">
-          Consulter la bibliothèque numérique officielle <span aria-hidden="true">↗</span>
-        </a>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <a class="brand footer-brand" href="/" aria-label="Akademia, retour à l'accueil">
-        <span class="brand-mark" aria-hidden="true">A/</span><span>akademia</span>
-      </a>
-      <p>Une classe Terminale. Des contenus à construire ensemble.</p>
-      <span>Madagascar</span>
-    </footer>
-
-    <div id="app-error" class="app-error" role="alert" hidden></div>
-    <script src="/app.js" defer></script>
-  </body>
+            <div class="subscription-box"><div><span class="subscription-label">ABONNEMENT ÉLÈVE</span><strong>15 000 Ar <small>/ mois</small></strong></div><ul><li>Renouvellement mensuel de l’accès.</li><li>Rappel envoyé 3 jours avant l’échéance.</li><li>Suspension de l’accès en cas de renouvellement tardif.</li></ul></div>
+            <label class="checkline"><input type="checkbox" id="student-terms" required><span>J’accepte les conditions d’abonnement de <strong>15 000 Ar par mois</strong>, le rappel préalable et la suspension de l’accès en cas de non-renouvellement.</span></label>
+            <button class="button button-primary button-wide" type="submit">Envoyer ma demande <span aria-hidden="true">↗</span></button>
+            <p class="form-feedback" id="student-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <form id="teacher-form" class="registration-form" hidden novalidate>
+            <div class="form-grid">
+              <div class="field field-full"><label for="teacher-name">Nom complet</label><input id="teacher-name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="teacher-email">Adresse e-mail</label><input id="teacher-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="teacher-phone">Téléphone</label><input id="teacher-phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div class="field"><label for="teacher-level">Niveau d’études</label><select id="teacher-level" name="educationLevel" required><option value="">Sélectionner</option><option value="Baccalauréat">Baccalauréat</option><option value="Bac +2">Bac +2</option><option value="Licence">Licence</option><option value="Master">Master</option><option value="Doctorat">Doctorat</option></select></div>
+              <div class="field"><label for="teacher-subject">Discipline souhaitée</label><select id="teacher-subject" name="subject" required><option value="">Choisir une matière</option><option>Malagasy</option><option>Français</option><option>Anglais</option><option>Allemand, espagnol ou russe</option><option>Mathématiques</option><option>Sciences physiques</option><option>Sciences de la vie et de la Terre</option><option>Histoire</option><option>Géographie</option><option>Sciences économiques et sociales</option><option>Éducation physique et sportive</option><option>Philosophie</option></select></div>
+              <div class="field field-full"><label for="teacher-diploma">Photo du diplôme ou justificatif</label><input id="teacher-diploma" name="diploma" type="file" accept="image/*,.pdf,application/pdf" required><small class="field-help">Licence minimum · fichier image ou PDF · 5 Mo maximum.</small></div>
+            </div>
+            <div class="review-note"><span>✳</span><p><strong>Validation administrative requise.</strong><br>Le niveau d’études et le justificatif seront vérifiés avant l’activation du compte.</p></div>
+            <button class="button button-primary button-wide" type="submit">Soumettre ma candidature <span aria-hidden="true">↗</span></button>
+            <p class="form-feedback" id="teacher-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <div class="card-foot"><span>OMNIA PEDAGOGY</span><span>LE SAVOIR EN MOUVEMENT</span></div>
+      </div>
+    </section>
+    <section class="steps-section">
+      <div class="steps-heading"><p class="eyebrow"><span class="eyebrow-dot"></span> UN PARCOURS SIMPLE</p><h2>De l’inscription<br>à la connexion.</h2></div>
+      <div class="steps">
+        <article><span>01</span><h3>Inscription</h3><p>Vous choisissez votre profil et remplissez le formulaire correspondant.</p></article>
+        <article><span>02</span><h3>Vérification</h3><p>L’administration examine les informations et les justificatifs fournis.</p></article>
+        <article><span>03</span><h3>Ticket envoyé</h3><p>Après approbation, votre ticket est transmis par e-mail.</p></article>
+        <article><span>04</span><h3>Connexion</h3><p>Votre ticket devient votre unique identifiant d’accès.</p></article>
+      </div>
+    </section>
+    <section class="dashboard-section" id="member-dashboard" hidden>
+      <div class="dashboard-head"><div><p class="eyebrow"><span class="eyebrow-dot"></span> ESPACE PERSONNEL</p><h2 id="dashboard-title">Bienvenue.</h2><p id="dashboard-subtitle"></p></div><button type="button" class="button button-ghost" id="logout-button">Déconnexion</button></div>
+      <div id="subscription-alert" class="subscription-alert" hidden></div>
+      <div id="student-dashboard" class="member-grid" hidden>
+        <article class="member-card member-card-feature"><span class="mini-kicker">MON PARCOURS</span><h3>Terminale T12</h3><p>Retrouvez les ressources et les contenus organisés par discipline.</p><a class="button button-primary" href="/akademia.html">Explorer les matières <span aria-hidden="true">↗</span></a></article>
+        <article class="member-card"><span class="mini-kicker">MON ABONNEMENT</span><strong class="member-price">15 000 <small>Ar / mois</small></strong><p id="subscription-date">Échéance : —</p><span class="status-pill" id="subscription-status">Actif</span><button class="text-action" type="button" id="renew-button">Voir les modalités de renouvellement ↗</button><p id="renew-feedback" class="small-feedback" role="status"></p></article>
+        <article class="member-card"><span class="mini-kicker">MON COMPTE</span><h3 id="student-member-name">Élève</h3><p id="student-member-email"></p><p class="small-muted">Ticket personnel validé.</p></article>
+      </div>
+      <div id="teacher-dashboard" class="member-grid" hidden>
+        <article class="member-card member-card-feature"><span class="mini-kicker">ESPACE ENSEIGNANT</span><h3 id="teacher-discipline">Votre discipline</h3><p>Votre candidature a été validée. Cet espace accueillera vos ressources et vos contenus pédagogiques.</p><span class="status-pill">Compte enseignant actif</span></article>
+        <article class="member-card"><span class="mini-kicker">PROFIL PROFESSIONNEL</span><h3 id="teacher-member-name">Enseignant</h3><p id="teacher-member-email"></p><p id="teacher-member-level" class="small-muted"></p></article>
+      </div>
+      <p class="prototype-footnote">Maquette fonctionnelle : les comptes et tickets sont enregistrés localement dans ce navigateur. L’envoi d’e-mail et les paiements réels seront raccordés au serveur lors de la phase d’intégration.</p>
+    </section>
+    <section class="admin-section" id="admin-panel" hidden>
+      <div class="dashboard-head"><div><p class="eyebrow"><span class="eyebrow-dot"></span> CONSOLE DE GESTION</p><h2>Administration.</h2><p>Examen des demandes et simulation des notifications par e-mail.</p></div><button type="button" class="button button-ghost" id="admin-close">Retour à l’accueil</button></div>
+      <div class="admin-warning"><strong>Mode démonstration</strong> — cette console n’est pas protégée par une authentification administrateur réelle. Ne l’utilisez pas pour traiter des données personnelles de production.</div>
+      <div class="admin-stats" id="admin-stats"></div>
+      <div class="admin-layout"><div><div class="subsection-title"><h3>Demandes d’inscription</h3><span id="pending-count"></span></div><div id="admin-requests" class="admin-requests"></div></div><aside><div class="subsection-title"><h3>Courrier simulé</h3></div><div id="admin-mailbox" class="admin-mailbox"></div></aside></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="brand" href="#accueil"><span class="brand-symbol">O<span>+</span></span><span class="brand-word">OMNIA <small>PÉDAGOGIE</small></span></a>
+    <p>Une plateforme éducative en mouvement.</p><button type="button" class="footer-admin" id="open-admin">Administration · démo</button><span>Madagascar · 2026</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
 </html>
