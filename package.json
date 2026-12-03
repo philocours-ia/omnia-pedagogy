@@ -1,8 +1,8 @@
 {
-  "name": "akademia",
-  "version": "0.1.0",
+  "name": "omnia-pedagogy",
+  "version": "0.2.0",
   "private": true,
-  "description": "Akademia Terminale learning and document-sales foundation",
+  "description": "OMNIA Pédagogie — portail élève et enseignant Terminale T12",
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test"
