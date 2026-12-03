@@ -16,7 +16,9 @@ Ouvrir http://localhost:3000.
 
 - Accueil OMNIA Pédagogie avec une direction artistique urbaine, sombre et électrique.
 - Deux profils à l’inscription : élève et enseignant.
-- Élève : identité, e-mail, téléphone, photo de profil et acceptation de l’abonnement de 15 000 Ar/mois, de son rappel à J-3 et de la suspension en cas de non-renouvellement.
+- Élève : identité, e-mail, téléphone, photo de profil, référence MVola et reçu obligatoire du paiement initial de 15 000 Ar.
+- Le ticket élève est délivré uniquement après validation manuelle du paiement initial ; l'abonnement de 30 jours démarre à la validation.
+- Renouvellement : dépôt de la référence MVola et du reçu, puis validation administrative avant prolongation de 30 jours ; rappel à J-3 et suspension à l'échéance.
 - Enseignant : identité, e-mail, téléphone, diplôme (Licence minimum), discipline souhaitée et justificatif de diplôme.
 - Console de démonstration pour examiner, approuver ou refuser les demandes.
 - Après approbation, génération d’un ticket à 4 chiffres pour un élève ou 6 chiffres pour un enseignant. La console affiche un e-mail simulé contenant le ticket.
@@ -26,7 +28,7 @@ Ouvrir http://localhost:3000.
 
 ## Limites de la maquette
 
-Cette version est une maquette front-end. Les demandes, tickets et courriers sont stockés dans le localStorage du navigateur. La console administrative n'est pas sécurisée, l'envoi d'e-mail est simulé et aucun paiement réel n'est effectué.
+Cette version est une maquette front-end. Les demandes, références, noms de justificatifs, tickets simulés et courriers sont stockés dans le localStorage du navigateur. Les fichiers de reçu ne sont pas réellement téléversés : seul leur nom est conservé. La console administrative n'est pas sécurisée, l'envoi d'e-mail est simulé et aucun paiement réel n'est effectué. Le numéro marchand MVola n'est pas intégré ; il ne doit être ajouté qu'après confirmation officielle.
 
 **Ne pas utiliser cette version pour collecter des données réelles ni pour authentifier de vrais utilisateurs.** Avant la mise en production, déplacer les inscriptions, l'approbation, la génération et la vérification des tickets, les abonnements et les rôles côté serveur. Ajouter une authentification administrateur, du hachage des tickets, des limites de tentatives et une protection contre les codes devinables. Un ticket élève à 4 chiffres est trop court pour une authentification de production sans contrôles complémentaires.
 
