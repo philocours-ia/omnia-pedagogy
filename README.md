@@ -1,45 +1,43 @@
-# Akademia
+# OMNIA Pédagogie
 
-Fondation web mobile-first en français pour une classe de Terminale unique, des cours par discipline et la vente de documents.
+Maquette web mobile-first du portail OMNIA Pédagogie pour les élèves et les enseignants de Terminale T12 à Madagascar.
 
-## Démarrer
+## Démarrer en local
 
-Prérequis : Node.js 20 ou plus récent. Aucune dépendance externe n'est requise.
+Prérequis : Node.js 20 ou plus récent.
 
-```sh
+~~~sh
 npm start
-```
+~~~
 
-Ouvrir http://localhost:3000. Les commandes et leurs états sont enregistrés dans `.data/orders.json`.
+Ouvrir http://localhost:3000.
 
-Variables serveur facultatives :
+## Parcours représenté
 
-| Variable | Défaut | Usage |
-| --- | --- | --- |
-| `PORT` | `3000` | Port HTTP local |
-| `PAYMENT_MODE` | `mock` | `mock` active les simulations sans débit. `live` refuse les nouvelles commandes tant que l'intégration MVola réelle n'est pas disponible. |
-| `AKADEMIA_DATA_DIR` | `.data` | Dossier serveur pour les commandes |
+- Accueil OMNIA Pédagogie avec une direction artistique urbaine, sombre et électrique.
+- Deux profils à l’inscription : élève et enseignant.
+- Élève : identité, e-mail, téléphone, photo de profil et acceptation de l’abonnement de 15 000 Ar/mois, de son rappel à J-3 et de la suspension en cas de non-renouvellement.
+- Enseignant : identité, e-mail, téléphone, diplôme (Licence minimum), discipline souhaitée et justificatif de diplôme.
+- Console de démonstration pour examiner, approuver ou refuser les demandes.
+- Après approbation, génération d’un ticket à 4 chiffres pour un élève ou 6 chiffres pour un enseignant. La console affiche un e-mail simulé contenant le ticket.
+- Connexion par ticket uniquement, sans adresse e-mail ni téléphone.
+- Tableau de bord différencié selon le profil.
+- Le portail Terminale et les cours PE T12 déjà présents sont conservés à l’adresse /akademia.html.
 
-Ne placez aucun secret de paiement dans le dépôt ou le navigateur. Les identifiants marchands ne sont pas demandés ni utilisés par ce prototype.
+## Limites de la maquette
 
-## Parcours livré
+Cette version est une maquette front-end. Les demandes, tickets et courriers sont stockés dans le localStorage du navigateur. La console administrative n'est pas sécurisée, l'envoi d'e-mail est simulé et aucun paiement réel n'est effectué.
 
-- Une classe Terminale unique, sans groupes d'élèves par série.
-- Les 12 matières du Programme d’études PE T12 et leurs allocations hebdomadaires par référence L/S/OSE.
-- Une seule classe Terminale : les allocations hebdomadaires sont moyennées à parts égales par matière. Les durées de leçons connues sont distribuées en séances de 2 h avec un reliquat exact, sans arrondi; les matières sans durée thématique explicite restent non planifiées.
-- Une divergence de la source est conservée et signalée : le tableau récapitulatif indique 39 h pour OSE, tandis que les allocations détaillées par chapitre totalisent 40 h. Le planning utilise les valeurs par chapitre sans les corriger.
-- Un document de vente de démonstration, explicitement non officiel. Le tarif affiché est un montant de test de 1 000 Ar, pas un prix commercial.
-- Une commande en attente puis une simulation confirmée ou échouée. Un résultat définitif ne peut pas être remplacé par un autre et les transitions sont persistées côté serveur.
-- Numéro de téléphone validé côté serveur; il n'est pas conservé dans la commande ni renvoyé au navigateur.
+**Ne pas utiliser cette version pour collecter des données réelles ni pour authentifier de vrais utilisateurs.** Avant la mise en production, déplacer les inscriptions, l'approbation, la génération et la vérification des tickets, les abonnements et les rôles côté serveur. Ajouter une authentification administrateur, du hachage des tickets, des limites de tentatives et une protection contre les codes devinables. Un ticket élève à 4 chiffres est trop court pour une authentification de production sans contrôles complémentaires.
 
-Le Programme d’études PE T12 est consultable dans la bibliothèque numérique du ministère : https://plateforme.education.mg/bibliotheque-numerique/theme/biblio/pix/pdf/PE%20T12.pdf. Les durées présentées sont des métadonnées de planification; le PDF officiel n’est ni inclus, ni reproduit, ni vendu. Faire confirmer l’interprétation de la divergence horaire OSE avant d’utiliser ce planning pour organiser des cours réels.
-
-## MVola
-
-La page officielle de MVola présente le paiement en ligne et renvoie vers son portail développeur : https://www.mvola.mg/paiements-entrants-b2b/. La documentation technique développeur n'était pas accessible pendant cette implémentation et aucun accès marchand n'a été fourni. Le mode par défaut est donc strictement simulé; `PAYMENT_MODE=live` renvoie une erreur explicite et ne crée pas de commande. Il ne faut pas annoncer un paiement MVola réel avant la mise en œuvre et la validation de l'intégration officielle avec l'accès marchand.
+Les documents et cours du portail historique sont conservés. Ils restent à valider pour les droits de publication et de distribution.
 
 ## Vérification
 
-```sh
+~~~sh
 npm test
-```
+~~~
+
+## Base44 — phase finale
+
+La maquette et ce cahier des charges constituent la base de l'intégration Base44. Les règles d'accès, les données, les fonctions serveur, les courriels et les rappels d'abonnement devront être implémentés côté serveur avant la mise en production. Voir PRODUCT.md et DESIGN.md pour les règles détaillées.
