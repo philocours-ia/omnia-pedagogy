@@ -1,27 +1,48 @@
-# Design system
+# Design system — OMNIA Pédagogie
 
-## Surface
+## Direction artistique
 
-Akademia Terminale is an operational learner portal. The first screen explains the single-class model, then connects a learner to a discipline, a clearly marked sample lesson, and a test-only document order.
+Univers urbain futuriste, électrique et expressif. L'interface doit transmettre une impression de mouvement et de technologie éducative, sans perdre en lisibilité.
 
-## Visual language
+- Fond bleu nuit profond.
+- Surfaces bleu marine et panneaux contrastés.
+- Cyan électrique pour les actions et les éléments actifs.
+- Violet pour la dimension pédagogique et les informations secondaires.
+- Rose électrique pour les alertes et certains accents.
+- Typographie système nette, sans dépendance à une police distante.
 
-- Mineral-white page background (`#f0f1e9`) with deep forest ink (`#14251f`).
-- Acid-lime (`#d7f45b`) marks the unified class; vermilion (`#df5635`) marks active learning and purchase actions.
-- System sans-serif typography keeps the interface fast and legible without a remote font dependency.
-- The class register is the signature object: bold, high-contrast, and slightly rotated. Discipline navigation uses ruled rows rather than a grid of repeated cards.
+## Structure de l'accueil
+
+- Barre de navigation compacte avec marque OMNIA Pédagogie.
+- Grande accroche éditoriale et illustration géométrique abstraite.
+- Repères de la plateforme : Terminale T12, matières et profils.
+- Carte d'accès regroupant les onglets Connexion et Inscription.
+- Présentation des quatre étapes : inscription, vérification, ticket, connexion.
+- Pied de page avec accès à la console de démonstration.
+
+## Formulaires
+
+- Sélection du profil Élève ou Enseignant avant affichage du formulaire.
+- Libellés visibles et champs regroupés en grille.
+- Explication claire des pièces à fournir et des conditions.
+- Retour d'état annoncé aux technologies d'assistance.
+- Les informations de connexion sont limitées au ticket personnel.
 
 ## Interaction
 
-- The top navigation anchors to courses and documents.
-- A discipline opens its sample lesson inline; lesson text and curriculum provenance remain explicit.
-- Document selection reveals an inline phone form. Orders show pending, confirmed, or failed states; mock completion controls are visible only for mock orders.
-- Keyboard focus is clearly outlined. Reduced-motion preferences disable authored motion.
+- Les onglets et sélecteurs de profil sont utilisables au clavier.
+- Les formulaires présentent les erreurs et les confirmations dans le contexte du formulaire.
+- Les demandes sont ajoutées à une console de démonstration locale.
+- L'approbation simule la création d'un ticket et d'un e-mail.
+- Le tableau de bord varie selon le profil et expose l'état de l'abonnement pour l'élève.
 
-## Responsive behavior
+## Responsive et accessibilité
 
-The class introduction and register sit side by side on wide screens and stack on narrow screens. Discipline rows use two columns on wide screens and one column on mobile. Document details, test price, and action reorder into a vertical flow on mobile.
+- Mise en page sur une colonne sur les petits écrans.
+- Cibles tactiles confortables, contrastes lisibles et focus clavier visible.
+- Les animations sont réduites lorsque la préférence système le demande.
+- La structure reste utilisable sans dépendance à des images distantes ni à une police externe.
 
-## Content boundaries
+## Limites de rendu
 
-Discipline names come from the official lycée coefficients/hour document. No official PDFs are bundled. All lessons, document copy, and test pricing are demonstrations, not official curriculum or commercial catalog content.
+La console administrative et les courriels sont des simulations locales. Les écrans ne représentent pas une authentification sécurisée, un stockage distant, une livraison réelle d'e-mail ou un paiement.
