@@ -397,6 +397,63 @@ h2 {
   line-height: 1.6;
 }
 
+.lesson-list-heading {
+  margin: 24px 0 10px;
+  font-size: 15px;
+}
+
+.curriculum-lesson-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #53635b;
+}
+
+.curriculum-lesson {
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid #53635b;
+}
+
+.lesson-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lesson-title,
+.lesson-duration {
+  font-size: 13px;
+}
+
+.lesson-duration {
+  color: var(--lime);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lesson-source-hours,
+.lesson-session-plan,
+.unscheduled-note {
+  margin: 7px 0 0;
+  color: #d2dcd4;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lesson-session-plan {
+  color: var(--white);
+}
+
+.unscheduled-note {
+  padding-top: 14px;
+  border-top: 1px solid #53635b;
+}
+
 .source-link {
   display: inline-block;
   margin-top: 18px;
@@ -422,6 +479,10 @@ h2 {
   gap: clamp(18px, 4vw, 55px);
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
+}
+
+.curriculum-lesson-list {
+  grid-template-columns: 1fr;
 }
 
 .document-title {

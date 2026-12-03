@@ -21,16 +21,89 @@ async function withServer(run, options = {}) {
   }
 }
 
-test("Terminale is one class with verified disciplines and no series groups", async () => {
+test("Terminale has one shared class with PE T12 subjects and no series groups", async () => {
   await withServer(async (baseUrl) => {
     const response = await fetch(`${baseUrl}/api/bootstrap`);
     const data = await response.json();
 
     assert.equal(data.class.name, "Terminale");
     assert.equal(data.class.grouping, "unique");
-    assert.equal(data.subjects.length, 13);
+    assert.equal(data.subjects.length, 12);
     assert.equal(data.subjects.some((subject) => "series" in subject), false);
-    assert.equal(data.courses.every((course) => course.label.includes("synthétique")), true);
+    assert.deepEqual(data.curriculum.chapterWeeklyHoursByTrack, {
+      L: 39,
+      S: 39,
+      OSE: 40
+    });
+    assert.deepEqual(data.curriculum.publishedWeeklyHoursByTrack, {
+      L: 39,
+      S: 39,
+      OSE: 39
+    });
+    assert.ok(data.curriculum.discrepancy.includes("40 h en OSE"));
+    assert.equal(data.courses.length, 12);
+    for (const course of data.courses) {
+      assert.equal(
+        course.weeklySessions.twoHourSessions * 120 +
+          course.weeklySessions.remainderMinutes,
+        course.unifiedWeeklyMinutes
+      );
+      for (const lesson of course.lessons) {
+        assert.equal(
+          lesson.unifiedSessions.twoHourSessions * 120 +
+            lesson.unifiedSessions.remainderMinutes,
+          lesson.unifiedMinutes
+        );
+        assert.equal(
+          lesson.unifiedMinutes,
+          Math.round(
+            ["L", "S", "OSE"].reduce(
+              (total, track) => total + (lesson.hoursByTrack[track] || 0) * 60,
+              0
+            ) / 3
+          )
+        );
+      }
+    }
+
+    const subjectsWithoutLessonDurations = data.subjects.filter(
+      (subject) => subject.lessons.length === 0
+    );
+    assert.equal(subjectsWithoutLessonDurations.length, 3);
+    assert.ok(subjectsWithoutLessonDurations.every((subject) => subject.unscheduledReason));
+  });
+});
+
+test("PE T12 lesson source totals are preserved and remainders are not rounded up", async () => {
+  await withServer(async (baseUrl) => {
+    const data = await (await fetch(`${baseUrl}/api/bootstrap`)).json();
+    const totalsByName = new Map(
+      data.courses.map((course) => [
+        data.subjects.find((subject) => subject.id === course.subjectId).name,
+        ["L", "S", "OSE"].map((track) =>
+          course.lessons.reduce(
+            (total, lesson) => total + (lesson.hoursByTrack[track] || 0),
+            0
+          )
+        )
+      ])
+    );
+
+    assert.deepEqual(totalsByName.get("Français"), [165, 95, 95]);
+    assert.deepEqual(totalsByName.get("Mathématiques"), [44, 195, 192]);
+    assert.deepEqual(totalsByName.get("Sciences physiques"), [66, 198, 99]);
+    assert.deepEqual(totalsByName.get("Histoire"), [50, 31, 50]);
+    assert.deepEqual(totalsByName.get("Géographie"), [57, 37, 57]);
+    assert.deepEqual(totalsByName.get("Sciences économiques et sociales"), [70, 66, 165]);
+    assert.deepEqual(totalsByName.get("Éducation physique et sportive"), [56, 56, 56]);
+    assert.deepEqual(totalsByName.get("Philosophie"), [200, 102, 102]);
+
+    const shortRemainder = data.courses
+      .flatMap((course) => course.lessons)
+      .find((lesson) => lesson.unifiedMinutes % 120 > 0);
+    assert.ok(shortRemainder);
+    assert.ok(shortRemainder.unifiedSessions.remainderMinutes > 0);
+    assert.ok(shortRemainder.unifiedSessions.remainderMinutes < 120);
   });
 });
 

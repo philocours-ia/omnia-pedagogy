@@ -2,7 +2,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
-const { courses, curriculumSource, documents, subjects } = require("./catalog");
+const { courses, curriculum, documents, subjects } = require("./catalog");
 
 const publicDirectory = path.resolve(__dirname, "..", "public");
 const phonePattern = /^(?:0|261|\+261)3[23478]\d{7}$/;
@@ -99,9 +99,9 @@ function createServer(options = {}) {
         courses,
         documents,
         curriculum: {
-          source: curriculumSource,
+          ...curriculum,
           note:
-            "Disciplines reprises du document officiel des coefficients du lycée. Les cours restent des démonstrations à valider."
+            "Répartition et durées relevées dans le Programme d’études PE T12. L, S et OSE désignent les références du document, jamais des groupes d’élèves."
         },
         paymentMode
       });

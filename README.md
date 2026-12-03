@@ -25,12 +25,14 @@ Ne placez aucun secret de paiement dans le dépôt ou le navigateur. Les identif
 ## Parcours livré
 
 - Une classe Terminale unique, sans groupes d'élèves par série.
-- Des disciplines relevées dans le document officiel « Coefficient et volume horaire niveau lycée » et organisées dans cette classe.
-- Des leçons et un document de vente de démonstration, explicitement non officiels. Le tarif affiché est un montant de test de 1 000 Ar, pas un prix commercial.
+- Les 12 matières du Programme d’études PE T12 et leurs allocations hebdomadaires par référence L/S/OSE.
+- Une seule classe Terminale : les allocations hebdomadaires sont moyennées à parts égales par matière. Les durées de leçons connues sont distribuées en séances de 2 h avec un reliquat exact, sans arrondi; les matières sans durée thématique explicite restent non planifiées.
+- Une divergence de la source est conservée et signalée : le tableau récapitulatif indique 39 h pour OSE, tandis que les allocations détaillées par chapitre totalisent 40 h. Le planning utilise les valeurs par chapitre sans les corriger.
+- Un document de vente de démonstration, explicitement non officiel. Le tarif affiché est un montant de test de 1 000 Ar, pas un prix commercial.
 - Une commande en attente puis une simulation confirmée ou échouée. Un résultat définitif ne peut pas être remplacé par un autre et les transitions sont persistées côté serveur.
 - Numéro de téléphone validé côté serveur; il n'est pas conservé dans la commande ni renvoyé au navigateur.
 
-Le portail officiel répertorie PE T12, RAPE T12 et le document des coefficients lycée : https://plateforme.education.mg/bibliotheque-numerique/. Seul le tableau des coefficients a servi à relever les noms de disciplines. Les leçons et documents officiels ne sont ni copiés ni redistribués. Faire valider les contenus et les droits avant de remplacer les démonstrations.
+Le Programme d’études PE T12 est consultable dans la bibliothèque numérique du ministère : https://plateforme.education.mg/bibliotheque-numerique/theme/biblio/pix/pdf/PE%20T12.pdf. Les durées présentées sont des métadonnées de planification; le PDF officiel n’est ni inclus, ni reproduit, ni vendu. Faire confirmer l’interprétation de la divergence horaire OSE avant d’utiliser ce planning pour organiser des cours réels.
 
 ## MVola
 

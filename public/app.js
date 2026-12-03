@@ -37,7 +37,7 @@ function renderSubjects() {
     const course = appData.courses.find((item) => item.id === subject.courseId);
     const button = createElement("button", "subject-row");
     button.type = "button";
-    button.setAttribute("aria-label", `${subject.name} — ouvrir le cours de démonstration`);
+    button.setAttribute("aria-label", `${subject.name} — ouvrir le programme`);
 
     const name = createElement("span", "subject-name", subject.name);
     const description = createElement("span", "subject-description", course.label);
@@ -67,18 +67,73 @@ function renderCourse(subject, course) {
   header.append(titleGroup, closeButton);
 
   const demoLabel = createElement("p", "demo-label", course.label);
-  const summary = createElement("p", "course-summary", course.summary);
-  const content = createElement(
-    "div",
-    "course-content",
-    "Leçon à ajouter après vérification du Programme d’études PE T12 et des supports RAPE T12."
+  const weeklyPlan = createElement(
+    "p",
+    "course-summary",
+    `Charge hebdomadaire unifiée : ${formatDuration(course.unifiedWeeklyMinutes)}.`
   );
-  const source = createElement("a", "source-link", "Voir la bibliothèque officielle ↗");
-  source.href = "https://plateforme.education.mg/bibliotheque-numerique/";
+  const trackHours = createElement(
+    "p",
+    "lesson-source-hours",
+    `Références par matière : L ${formatHours(course.weeklyHoursByTrack.L)} h · S ${formatHours(course.weeklyHoursByTrack.S)} h · OSE ${formatHours(course.weeklyHoursByTrack.OSE)} h par semaine.`
+  );
+  const lessonsHeading = createElement("h4", "lesson-list-heading", "Leçons et séances");
+  const lessonList = createElement("ol", "curriculum-lesson-list");
+  for (const lesson of course.lessons) {
+    const item = createElement("li", "curriculum-lesson");
+    const lessonHeader = createElement("div", "lesson-header");
+    lessonHeader.append(
+      createElement("strong", "lesson-title", lesson.title),
+      createElement("span", "lesson-duration", `${formatDuration(lesson.unifiedMinutes)} au total`)
+    );
+    const sourceHours = createElement(
+      "p",
+      "lesson-source-hours",
+      `Durées PE T12 : L ${formatOptionalHours(lesson.hoursByTrack.L)} · S ${formatOptionalHours(lesson.hoursByTrack.S)} · OSE ${formatOptionalHours(lesson.hoursByTrack.OSE)}`
+    );
+    const sessionPlan = createElement(
+      "p",
+      "lesson-session-plan",
+      `Séances : ${formatSessionPlan(lesson.unifiedSessions)}`
+    );
+    item.append(lessonHeader, sourceHours, sessionPlan);
+    lessonList.append(item);
+  }
+  const unscheduled = course.unscheduledReason
+    ? createElement("p", "unscheduled-note", course.unscheduledReason)
+    : null;
+  const source = createElement("a", "source-link", "Consulter le PE T12 dans la bibliothèque officielle ↗");
+  source.href = appData.curriculum.source;
   source.target = "_blank";
   source.rel = "noreferrer";
-  coursePanel.append(header, demoLabel, summary, content, source);
+  coursePanel.append(header, demoLabel, weeklyPlan, trackHours, lessonsHeading);
+  if (course.lessons.length) coursePanel.append(lessonList);
+  if (unscheduled) coursePanel.append(unscheduled);
+  coursePanel.append(source);
   coursePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function formatHours(hours) {
+  return Number(hours).toString().replace(".", ",");
+}
+
+function formatOptionalHours(hours) {
+  return hours === null ? "—" : `${formatHours(hours)} h`;
+}
+
+function formatDuration(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  if (!hours) return `${remainingMinutes} min`;
+  if (!remainingMinutes) return `${hours} h`;
+  return `${hours} h ${remainingMinutes} min`;
+}
+
+function formatSessionPlan(plan) {
+  const parts = [];
+  if (plan.twoHourSessions) parts.push(`${plan.twoHourSessions} × 2 h`);
+  if (plan.remainderMinutes) parts.push(`1 × ${formatDuration(plan.remainderMinutes)}`);
+  return parts.join(" + ");
 }
 
 function renderDocuments() {
