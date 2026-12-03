@@ -254,3 +254,64 @@ select { color-scheme: dark; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Paiement initial et renouvellement */
+.payment-box,
+.renewal-panel {
+  margin: 18px 0;
+  padding: 17px;
+  border: 1px solid rgb(80 229 241 / 30%);
+  border-radius: 5px;
+  background: linear-gradient(135deg, rgb(80 229 241 / 7%), rgb(157 124 255 / 6%));
+}
+.payment-heading,
+.renewal-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+.payment-step {
+  color: var(--cyan);
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+.payment-heading > strong,
+.renewal-price {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 850;
+}
+.payment-box > p,
+.renewal-panel > p {
+  margin: 0 0 13px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.75;
+}
+.payment-fields { margin-top: 12px; }
+.payment-reminder {
+  margin-top: 13px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--cyan);
+  background: rgb(8 17 42 / 65%);
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.7;
+}
+.payment-reminder strong { color: var(--text); }
+.renewal-panel { margin-top: 18px; }
+.renewal-panel-heading { margin-bottom: 7px; }
+.renewal-panel-heading h3 { margin: 6px 0 0; font-size: 21px; }
+.renewal-panel .registration-form { margin-top: 12px; }
+.renewal-panel .button { margin-top: 10px; }
+.renewal-panel .form-feedback { margin-top: 10px; }
+.payment-admin-detail { margin-top: 10px !important; padding: 9px 10px; border-left: 2px solid var(--cyan); background: rgb(80 229 241 / 5%); }
+#renew-button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 680px) {
+  .payment-heading,
+  .renewal-panel-heading { align-items: flex-start; flex-direction: column; }
+  .payment-box { padding: 13px; }
+}
